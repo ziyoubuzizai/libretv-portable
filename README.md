@@ -6,18 +6,18 @@
 
 ## 下载最新版
 
-当前最新 Release：**v2.22.1**（2026-12-19）。
+当前最新 Release：**v2.22.2**（2026-12-20）。
 
-- [LibreTV-Setup-2.22.1.exe](https://github.com/ziyoubuzizai/libretv-portable/releases/download/v2.22.1/LibreTV-Setup-2.22.1.exe)：安装版，双击安装并自动创建快捷方式，可在系统设置中卸载。
-- [LibreTV-Portable-2.22.1.zip](https://github.com/ziyoubuzizai/libretv-portable/releases/download/v2.22.1/LibreTV-Portable-2.22.1.zip)：便携版，解压后运行 `LibreTV/LibreTV.exe`。
-- [SHA256SUMS.txt](https://github.com/ziyoubuzizai/libretv-portable/releases/download/v2.22.1/SHA256SUMS.txt)：校验值文件。
-- [Release 页面与更新说明](https://github.com/ziyoubuzizai/libretv-portable/releases/tag/v2.22.1)
+- [LibreTV-Setup-2.22.2.exe](https://github.com/ziyoubuzizai/libretv-portable/releases/download/v2.22.2/LibreTV-Setup-2.22.2.exe)：安装版，双击安装并自动创建快捷方式，可在系统设置中卸载。
+- [LibreTV-Portable-2.22.2.zip](https://github.com/ziyoubuzizai/libretv-portable/releases/download/v2.22.2/LibreTV-Portable-2.22.2.zip)：便携版，解压后运行 `LibreTV/LibreTV.exe`。
+- [SHA256SUMS.txt](https://github.com/ziyoubuzizai/libretv-portable/releases/download/v2.22.2/SHA256SUMS.txt)：校验值文件。
+- [Release 页面与更新说明](https://github.com/ziyoubuzizai/libretv-portable/releases/tag/v2.22.2)
 
 ## 功能
 
 - **免安装**：自带 Node 运行时与 ffmpeg，解压后双击 `LibreTV.exe` 即可运行，不依赖系统环境。
 - **桌面入口自动登录**：首次启动如无自定义密码会自动生成本机密码，并通过桌面应用入口完成本地自动登录。
-- **后台下载入口（v2.22.1）**：右上角蓝色圆形下载按钮点击后在当前窗口内全屏打开后台下载页，不另开窗口；点「返回影视」或按 Esc 返回，播放不中断；按钮右上角角标实时显示下载中/排队的任务数（旧版「服务器下载」抽屉已取消）。
+- **后台下载入口（v2.22.2）**：右上角蓝色圆形下载按钮点击后在当前窗口内全屏打开后台下载页，不另开窗口；点「返回影视」或按 Esc 返回，播放不中断；打开时锁住主页滚动（隐藏主页滚动条并按宽度补偿，关闭后恢复原滚动位置），下载页滚动不影响主页；按钮右上角角标实时显示下载中/排队的任务数（旧版「服务器下载」抽屉已取消）。
 - **下载并发可配置**：`config.ini` 支持 `MaxJobs=18`、`Threads=12`，也可按机器性能调整。
 - **单任务取消**：排队中、下载中、合并中的任务均可在后台下载页取消。
 - **断点续传与队列恢复**：HLS 分片、AES 解密、临时分片和进度文件支持异常退出后继续下载。
@@ -50,27 +50,27 @@ LibreTV/
 
 **方式一：安装包（推荐）**
 
-下载 `LibreTV-Setup-2.22.1.exe`，双击运行，选择安装目录，装完自动创建快捷方式。
+下载 `LibreTV-Setup-2.22.2.exe`，双击运行，选择安装目录，装完自动创建快捷方式。
 卸载时运行安装目录下的 `uninstall.exe`，或在「设置 → 应用」中找到 `LibreTV 便携版`。
 
 **方式二：便携版**
 
-下载 `LibreTV-Portable-2.22.1.zip`，解压后进入 `LibreTV` 目录，双击 `LibreTV.exe`。
+下载 `LibreTV-Portable-2.22.2.zip`，解压后进入 `LibreTV` 目录，双击 `LibreTV.exe`。
 
 服务默认监听 `http://127.0.0.1:8080`，端口、下载目录、并发数或局域网开关可在 `config.ini` 中修改，修改后重启客户端生效。
 
 ## 校验
 
 ```powershell
-certutil -hashfile LibreTV-Setup-2.22.1.exe SHA256
-certutil -hashfile LibreTV-Portable-2.22.1.zip SHA256
+certutil -hashfile LibreTV-Setup-2.22.2.exe SHA256
+certutil -hashfile LibreTV-Portable-2.22.2.zip SHA256
 ```
 
-v2.22.1 的 SHA256 为：
+v2.22.2 的 SHA256 为：
 
 ```text
-17644ae87b42b9c2ae3975885ec2fbe97f424a0384906e2df00311b77afdcef3  LibreTV-Portable-2.22.1.zip
-398d11d292ca51265961eabeb276ce8dd9af30d5aa7ddbf906c50cc1065f1e9c  LibreTV-Setup-2.22.1.exe
+6ed733e888a0cf98d23eb84fee45433d276c2f5adb3469562f63dd1fb5aa42bd  LibreTV-Portable-2.22.2.zip
+c1d5f7f1616dc617c57d5bda3c142826dfe4d2f982471595b31c03191f142d26  LibreTV-Setup-2.22.2.exe
 ```
 
 ## 免责声明
