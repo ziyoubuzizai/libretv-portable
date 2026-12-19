@@ -2,28 +2,41 @@
 
 一个 Windows 桌面客户端外壳，把开源项目 **LibreTV**（Next.js 版，v2.22.0）包装成「解压即用 / 一键安装」的本地观影工具。
 
-本仓库只包含**外壳与增强层的源码**，不包含影片、不含视频文件、不存储任何内容。播放与下载的内容全部来自用户在客户端里自行配置的第三方公开采集接口。
+本仓库只包含**外壳与增强层的说明文档**，不包含影片、不含视频文件、不存储任何内容。播放与下载的内容全部来自用户在客户端里自行配置的第三方公开采集接口。
+
+## 下载最新版
+
+当前最新 Release：**v2.22.0**（2026-12-19）。
+
+- [LibreTV-Setup-2.22.0.exe](https://github.com/ziyoubuzizai/libretv-portable/releases/download/v2.22.0/LibreTV-Setup-2.22.0.exe)：安装版，双击安装并自动创建快捷方式，可在系统设置中卸载。
+- [LibreTV-Portable-2.22.0.zip](https://github.com/ziyoubuzizai/libretv-portable/releases/download/v2.22.0/LibreTV-Portable-2.22.0.zip)：便携版，解压后运行 `LibreTV/LibreTV.exe`。
+- [SHA256SUMS.txt](https://github.com/ziyoubuzizai/libretv-portable/releases/download/v2.22.0/SHA256SUMS.txt)：校验值文件。
+- [Release 页面与更新说明](https://github.com/ziyoubuzizai/libretv-portable/releases/tag/v2.22.0)
 
 ## 功能
 
-- **免安装**：自带 Node 运行时与 ffmpeg，解压后双击 `LibreTV.exe` 即可运行，不依赖系统环境
-- **免登录**：内置会话自动登录，打开界面不再需要输入密码
-- **内置源**：默认写入 39 个点播源 + 2 个直播源，可在「设置 → 源管理」中自行增删
-- **服务端下载**：下载由本机服务执行（ffmpeg 拉流 → 落盘），关掉界面也会继续下，支持断点续传、失败重试与任务去重
-- **服务自愈**：服务异常退出后由 30 秒看门狗自动拉起，启动失败自动重试
-- **默认仅本机监听**：默认绑定 `127.0.0.1`，访问密码首次启动自动生成，不硬编码
-- **地址解析**：自动把第三方给的「分享页」HTML 解析成真实 m3u8，并带上 UA / Referer，解决直接拉取失败的问题
-- **托盘常驻**：打开界面 / 重启服务 / 停止服务 / 打开下载目录 / 关于 / 退出
+- **免安装**：自带 Node 运行时与 ffmpeg，解压后双击 `LibreTV.exe` 即可运行，不依赖系统环境。
+- **桌面入口自动登录**：首次启动如无自定义密码会自动生成本机密码，并通过桌面应用入口完成本地自动登录。
+- **下载并发可配置**：`config.ini` 支持 `MaxJobs=18`、`Threads=12`，也可按机器性能调整。
+- **单任务取消**：排队中、下载中、合并中的任务均可在下载面板或内置下载管理页取消。
+- **断点续传与队列恢复**：HLS 分片、AES 解密、临时分片和进度文件支持异常退出后继续下载。
+- **本地界面样式**：包含桌面壁纸与浅色毛玻璃控件样式，覆盖首页、搜索结果、播放页、剧集面板和详情弹窗。
+- **服务端下载**：下载由本机服务执行（ffmpeg 拉流并落盘），支持失败重试与任务去重。
+- **默认仅本机监听**：默认绑定 `127.0.0.1`；如需局域网访问，可在 `config.ini` 中设置 `LanMode=1`。
+- **地址解析**：自动把第三方「分享页」HTML 解析成真实 m3u8，并带上 UA / Referer。
+- **托盘常驻**：打开界面、重启服务、停止服务、打开下载目录和退出。
 
 ## 目录结构
 
-```
+```text
 LibreTV/
 ├─ LibreTV.exe            客户端外壳（C# WinForms，自编译）
-├─ config.ini             端口、下载目录配置
+├─ config.ini             端口、下载目录、并发数和局域网开关
 ├─ runtime/
-│  ├─ server.js           增强层：反向代理 + 下载队列 + 地址解析 + 自动登录
+│  ├─ server.js           增强层：反向代理、下载队列、地址解析、自动登录和静态样式
 │  ├─ dl-client.js        注入到页面的下载入口与下载面板
+│  ├─ desktop-bg.css      本地外观样式
+│  ├─ desktop-bg.jpg      默认桌面背景
 │  ├─ sources.json        默认点播源
 │  └─ live-sources.json   默认直播源
 ├─ node/                  内置 Node 运行时
@@ -35,18 +48,28 @@ LibreTV/
 
 **方式一：安装包（推荐）**
 
-下载 `LibreTV-Setup-1.0.3.exe`，双击运行，选择安装目录，装完自动创建快捷方式。
-卸载：运行安装目录下的 `uninstall.exe`，或在「设置 → 应用」中找到 `LibreTV 便携版`。
+下载 `LibreTV-Setup-2.22.0.exe`，双击运行，选择安装目录，装完自动创建快捷方式。
+卸载时运行安装目录下的 `uninstall.exe`，或在「设置 → 应用」中找到 `LibreTV 便携版`。
 
 **方式二：便携版**
 
-下载 `LibreTV-Portable-1.0.3.zip`，解压到任意位置，双击 `LibreTV.exe`。
+下载 `LibreTV-Portable-2.22.0.zip`，解压后进入 `LibreTV` 目录，双击 `LibreTV.exe`。
 
-服务默认监听 `http://127.0.0.1:8080`，端口或下载目录可在 `config.ini` 中修改。
+服务默认监听 `http://127.0.0.1:8080`，端口、下载目录、并发数或局域网开关可在 `config.ini` 中修改，修改后重启客户端生效。
 
-## 下载
+## 校验
 
-见本仓库的 [Releases](../../releases) 页面，附件同时提供 `SHA256SUMS.txt` 供校验。
+```powershell
+certutil -hashfile LibreTV-Setup-2.22.0.exe SHA256
+certutil -hashfile LibreTV-Portable-2.22.0.zip SHA256
+```
+
+v2.22.0 的 SHA256 为：
+
+```text
+ab218d43ec734fbb82d72a8d62f29949de81b2cf2322f29224d694c7269c79a0  LibreTV-Portable-2.22.0.zip
+7853a7731b2974177f6639451a17835a48d4385a8b5d800b6e94d57f1247f64f  LibreTV-Setup-2.22.0.exe
+```
 
 ## 免责声明
 
